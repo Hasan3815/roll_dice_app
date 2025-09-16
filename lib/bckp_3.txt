@@ -1,0 +1,46 @@
+void main()  {
+  runApp(
+    gradient()
+  );
+}
+
+class gradient extends StatefulWidget {
+  const gradient({
+    super.key,
+  });
+
+  @override
+  State<gradient> createState() => _gradientState();
+}
+
+class _gradientState extends State<gradient> {
+  var Name= 'hasan';
+  void changeName(String updatedname) {
+    setState(() {
+      Name = updatedname;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: Scaffold(
+        
+        body: Center(child: 
+          Column(
+          children: [
+            Text(Name,style:TextStyle(fontSize: 60)),
+            TextButton(
+              onPressed: () {
+                changeName('ankit');
+              }, child: Text('to ankit'))
+            ]
+          )  
+          
+          
+        ),
+        
+      ),
+    );
+  }
+}
